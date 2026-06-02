@@ -1,13 +1,13 @@
 # Project-level configuration.
-cmake_minimum_required(VERSION 3.14)
+# Set to 3.5 minimum to support Firebase SDK which uses cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.5)
 project(chatty LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
 set(BINARY_NAME "chatty")
 
-# Explicitly opt in to modern CMake behaviors to avoid warnings with recent
-# versions of CMake.
+# Explicitly opt in to modern CMake behaviors to avoid warnings with recent versions of CMake.
 cmake_policy(VERSION 3.14...3.25)
 
 # Define build configuration option.
