@@ -6,9 +6,8 @@ import 'package:get/get.dart';
 class Global {
   static Future init() async{
   WidgetsFlutterBinding.ensureInitialized();
-  Get.put<StorageService>(StorageService());
+  await Get.putAsync<StorageService>(() => StorageService().init());
   Get.put<UserStore>(UserStore());
-
   }
 }
 
