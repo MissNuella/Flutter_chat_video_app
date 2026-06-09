@@ -17,7 +17,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ScreenUtilInit(
       builder: (context, child)=>GetMaterialApp(
-      title: "Flutter Demo",
+      debugShowCheckedModeBanner: false,
+      title: "Flutter App",
       theme: ThemeData(
         primarySwatch: Colors.blue
       ),

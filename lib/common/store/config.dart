@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:chatty/common/services/services.dart';
 import 'package:chatty/common/values/values.dart';
 import 'package:get/get.dart';
-import 'package:package_info/package_info.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class ConfigStore extends GetxController {
   static ConfigStore get to => Get.find();
@@ -11,19 +11,14 @@ class ConfigStore extends GetxController {
   bool isCallVocie = false;
   PackageInfo? _platform;
   String get version => _platform?.version ?? '-';
-  bool get isRelease => bool.fromEnvironment("dart.vm.product");
-  Locale locale = Locale('en', 'US');
+  bool get isRelease => const bool.fromEnvironment("dart.vm.product");
+  Locale locale = const Locale('en', 'US');
   List<Locale> languages = [
-    Locale('en', 'US'),
-    Locale('zh', 'CN'),
+    const Locale('en', 'US'),
+    const Locale('zh', 'CN'),
   ];
 
 
-  @override
-  void onInit() {
-    super.onInit();
-  ///  isFirstOpen = StorageService.to.getBool(STORAGE_DEVICE_FIRST_OPEN_KEY);
-  }
 
   Future<void> getPlatform() async {
     _platform = await PackageInfo.fromPlatform();

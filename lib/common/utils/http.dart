@@ -97,10 +97,7 @@ class HttpUtil {
 
   // 错误处理
   void onError(ErrorEntity eInfo) {
-    print('error.code -> ' +
-        eInfo.code.toString() +
-        ', error.message -> ' +
-        eInfo.message);
+    print('error.code -> ${eInfo.code}, error.message -> ${eInfo.message}');
     switch (eInfo.code) {
       case 401:
         UserStore.to.onLogout();
@@ -123,8 +120,8 @@ class HttpUtil {
         return ErrorEntity(code: -1, message: "请求超时");
       case DioExceptionType.receiveTimeout:
         return ErrorEntity(code: -1, message: "响应超时");
-      case DioExceptionType.cancel:
-        return ErrorEntity(code: -1, message: "请求取消");
+      // case DioExceptionType.cancel:
+      //   return ErrorEntity(code: -1, message: "请求取消");
       case DioExceptionType.receiveTimeout:
         {
           try {
@@ -209,7 +206,7 @@ class HttpUtil {
     bool cacheDisk = false,
   }) async {
     Options requestOptions = options ?? Options();
-    requestOptions.extra ??= Map();
+    requestOptions.extra ??= <String, dynamic>{};
     requestOptions.extra!.addAll({
       "refresh": refresh,
       "noCache": noCache,
